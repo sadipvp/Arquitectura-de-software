@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+
+title UNBET DIAGRAM - SPA + Layered API Architecture
+
+Container_Boundary(container, "Container: Docker Container") {
+
+    Component(Admin, "Admin", "FastAPI Routers", "Public REST endpoints")
+
+    Component(Auth, "Auth & Security Middleware", "FastAPI dependencies")
+
+    Component(Credits, "Credits", "Manage credits for users")
+
+    Component(User, "User", "Display user information and manage their session")
+
+    Component(SlotMachine, "Slot Machine", "Module with business logic")
+
+    Component(Roulette, "Roulette", "Module with business logic")
+}
+
+Component_Ext(webapp, "FrontEnd", "React Application", "Frontend for users to interact with the system")
+Component_Ext(db, "Database", "PostgreSQL")
+
+
+Rel(User, Credits, "Request Credits", "HTTPS")
+Rel(Admin, Credits, "Approve Credits", "HTTPS")
+Rel(User, Roulette, "Play and bet roulette", "FastAPI dependencies")
+Rel(User, SlotMachine, "Play and bet slot machine", "FastAPI dependencies")
+Rel(Auth, db, "Uses the data store in Db", "PostgreSql")
+Rel(Auth, User, "Redirect to user page", "Internal API")
+Rel(webapp, Auth, "Make request to endpoint of system software", "HTTPS")
+
+
+@enduml
